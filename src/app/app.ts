@@ -56,6 +56,8 @@ export class App implements AfterViewInit, OnDestroy {
     if (this.animationId) {
       cancelAnimationFrame(this.animationId);
     }
+  }
+
   private orbs: any[] = [];
   private targetScrollY = 0;
   private currentScrollY = 0;
