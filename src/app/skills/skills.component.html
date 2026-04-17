@@ -1,0 +1,60 @@
+<!-- ====================== MODERN BENTO SKILLS SHOWCASE ====================== -->
+<section class="skills-page" id="skills">
+
+  <div class="container bento-layout">
+    <!-- 1. HERO HEADER (Spans 2 columns) -->
+    <header class="bento-card header-card glass animate-reveal">
+      <div class="badge">{{ 'SKILLS.BADGE' | translate }}</div>
+      <h1 class="title">{{ 'SKILLS.TITLE_1' | translate }} <span class="gradient">{{ 'SKILLS.TITLE_2' | translate }}</span></h1>
+      <p class="description">
+        {{ 'SKILLS.DESC' | translate }}
+      </p>
+
+    </header>
+
+    <!-- 2. PRIMARY STACK (Large Card) -->
+    <div class="bento-card primary-stack-card glass animate-section">
+      <div class="card-icon">⚡</div>
+      <h3 class="card-title">{{ skillGroups[0].category | translate }}</h3>
+      <div class="skill-cloud">
+        <div *ngFor="let skill of skillGroups[0].skills" class="skill-orb" [class.featured]="skill.primary">
+          <span class="s-name">{{ skill.name }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. BACKEND & LOGIC (Medium Card) -->
+    <div class="bento-card backend-card glass animate-section" style="--delay: 150ms">
+      <div class="card-icon">⛓️</div>
+      <h3 class="card-title">{{ skillGroups[1].category | translate }}</h3>
+      <div class="detailed-list">
+        <div *ngFor="let skill of skillGroups[1].skills" class="list-item">
+          <span class="dot"></span>
+          <span class="name">{{ skill.name }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. DATA & CLOUD (Medium Card) -->
+    <div class="bento-card data-card glass animate-section" style="--delay: 200ms">
+      <div class="card-tag">{{ skillGroups[2].category | translate }}</div>
+      <div class="tags-container">
+        <span *ngFor="let skill of skillGroups[2].skills" class="tool-tag" [class.featured]="skill.primary">
+          {{ skill.name }}
+        </span>
+      </div>
+    </div>
+
+    <!-- 5. TOOLS & EXTRAS (Small Card) -->
+    <div class="bento-card tools-card glass animate-section" style="--delay: 250ms">
+      <h3 class="card-title">{{ skillGroups[3].category | translate }}</h3>
+      <div class="tags-container">
+        <span *ngFor="let skill of skillGroups[3].skills" class="tool-tag">
+          {{ skill.name }}
+        </span>
+      </div>
+    </div>
+
+
+  </div>
+</section>

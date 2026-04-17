@@ -1,0 +1,36 @@
+<div class="background-3d">
+  <canvas id="bgCanvas"></canvas>
+</div>
+
+<main class="main">
+  <header class="header">
+    <div class="branding">
+      <div class="avatar-mini">
+        <img src="/images/avatar.jpg" alt="Houssem FEKI">
+      </div>
+      <div class="user-meta">
+        <span class="name">Houssem FEKI</span>
+        <span class="status">Full-Stack Dev</span>
+      </div>
+    </div>
+    <nav class="nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'NAV.HOME' | translate }}</a>
+      <a routerLink="/about" routerLinkActive="active">{{ 'NAV.ABOUT' | translate }}</a>
+      <a routerLink="/projects" routerLinkActive="active">{{ 'NAV.PROJECTS' | translate }}</a>
+      <a routerLink="/skills" routerLinkActive="active">{{ 'NAV.SKILLS' | translate }}</a>
+      <a routerLink="/contact" routerLinkActive="active">{{ 'NAV.CONTACT' | translate }}</a>
+      <div class="lang-toggle">
+        <button (click)="switchLang('en')" [class.active]="currentLang === 'en'" title="English" class="flag-btn">
+          <img src="https://flagcdn.com/w40/gb.png" width="22" alt="EN">
+        </button>
+        <button (click)="switchLang('fr')" [class.active]="currentLang === 'fr'" title="Français" class="flag-btn">
+          <img src="https://flagcdn.com/w40/fr.png" width="22" alt="FR">
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="content" [class.content--home]="isHome()">
+    <router-outlet />
+  </section>
+</main>

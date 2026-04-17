@@ -1,0 +1,133 @@
+<!-- ====================== PROFESSIONAL PROJECTS PAGE ====================== -->
+<section class="projects-section" id="projects">
+
+  <div class="container">
+    <header class="projects-header animate-reveal">
+      <div class="header-content">
+        <span class="eyebrow-badge">Portfolio</span>
+        <h1 class="header-title">
+          {{ 'PROJECTS.HEADER_TITLE' | translate }}<span class="dot">.</span>
+        </h1>
+        <p class="header-subtitle">
+          {{ 'PROJECTS.HEADER_SUBTITLE' | translate }}
+        </p>
+      </div>
+    </header>
+
+    <!-- SECTION 1: FEATURED PROJECTS (larger layouts) -->
+    <div class="featured-grid">
+      <h2 class="section-label animate-section">{{ 'PROJECTS.BADGE_FEATURED' | translate }}</h2>
+
+      <div *ngFor="let project of featuredProjects; let i = index" class="featured-card glass animate-section"
+        [style.animation-delay]="(i * 100) + 'ms'">
+
+        <div class="project-media">
+          <img [src]="project.image" [alt]="project.title" class="project-img">
+
+          <!-- Animated Hover Overlay for Featured -->
+          <div class="media-hover-overlay" *ngIf="project.liveUrl && project.liveUrl !== '#'">
+            <a [href]="project.liveUrl" target="_blank" class="btn-live-animate">
+              <span class="pulse-ring"></span>
+              Live App
+            </a>
+          </div>
+
+          <div class="media-overlay"></div>
+          <span class="type-tag">{{ project.type }}</span>
+        </div>
+
+        <div class="project-content">
+          <h3 class="project-title">{{ project.title | translate }}</h3>
+          <p class="project-desc">{{ project.description | translate }}</p>
+
+          <div class="tag-list">
+            <span *ngFor="let t of project.tech" class="tech-pill">{{ t }}</span>
+          </div>
+
+          <div class="project-footer">
+            <a *ngIf="project.github && project.github !== '#'" [href]="project.github" target="_blank"
+              class="action-link outline">
+              GitHub
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: PROJECT ARCHIVE (Grid) -->
+    <div class="archive-section">
+      <div class="archive-header-row animate-section-2">
+        <h2 class="section-label">{{ 'PROJECTS.OTHER_TITLE' | translate }}</h2>
+
+        <!-- Interactive Filter Bar -->
+        <div class="filter-bar glass">
+          <button *ngFor="let tag of allTags" [class.active]="selectedTag === tag" (click)="setTag(tag)"
+            class="filter-pill">
+            {{ tag }}
+          </button>
+        </div>
+      </div>
+
+      <div class="archive-grid">
+        <article *ngFor="let project of otherProjects; let i = index" class="archive-card glass animate-section-2"
+          [style.animation-delay]="(i * 50) + 'ms'">
+
+          <!-- Hover Overlay with Actions -->
+          <div class="card-hover-overlay">
+            <div class="overlay-content">
+              <div class="project-mini-img" *ngIf="project.image">
+                <img [src]="project.image" alt="Preview">
+              </div>
+              <div class="overlay-btns">
+                <a *ngIf="project.github && project.github !== '#'" [href]="project.github" target="_blank"
+                  class="btn-github-animate">
+                  GitHub repo
+                </a>
+                <a *ngIf="project.liveUrl && project.liveUrl !== '#'" [href]="project.liveUrl" target="_blank"
+                  class="btn-live-animate">
+                  <span class="pulse-ring"></span>
+                  Live App
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="archive-header">
+            <div class="icon-group">
+              <span class="folder-icon">📁</span>
+              <div class="header-links">
+                <a *ngIf="project.github && project.github !== '#'" [href]="project.github" target="_blank"
+                  class="gh-link">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path
+                      d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.58 9.58 0 015 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <h4 class="archive-title">{{ project.title | translate }}</h4>
+            <p class="archive-desc">{{ project.description | translate }}</p>
+          </div>
+
+          <div class="archive-footer">
+            <div class="archive-tags">
+              <span *ngFor="let t of project.tech" class="small-tag">{{ t }}</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Call to action foot -->
+    <div class="projects-cta animate-section-3">
+      <div class="cta-inner glass">
+        <div class="cta-text">
+          <h3>{{ 'PROJECTS.CTA_TITLE' | translate }}</h3>
+          <p>{{ 'PROJECTS.CTA_DESC' | translate }}</p>
+        </div>
+        <a routerLink="/contact" class="cta-button">{{ 'PROJECTS.CTA_BTN' | translate }}</a>
+      </div>
+    </div>
+  </div>
+</section>

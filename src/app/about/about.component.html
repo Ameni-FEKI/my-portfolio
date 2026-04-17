@@ -1,0 +1,178 @@
+<!-- ====================== PROFESSIONAL ABOUT PAGE ====================== -->
+<section class="about-section" id="about">
+
+  <div class="container">
+    <!-- Header with Profile and Title -->
+    <header class="about-hero">
+      <div class="hero-content">
+        <div class="hero-text animate-reveal">
+          <div class="title-badge">
+            <span class="pulse-icon"></span>
+            {{ 'ABOUT.BADGE' | translate }}
+          </div>
+          <h1 class="hero-title">
+            {{ 'ABOUT.TITLE_PREFIX' | translate }}<span class="accent-text">{{ 'ABOUT.TITLE_ACCENT' | translate }}</span>{{ 'ABOUT.TITLE_SUFFIX' | translate }}
+          </h1>
+          <p class="hero-subtitle">
+            {{ 'ABOUT.SUBTITLE_1' | translate }}
+            <span class="highlight">{{ 'ABOUT.SUBTITLE_HIGHLIGHT_1' | translate }}</span>{{ 'ABOUT.SUBTITLE_AND' | translate }}<span class="highlight">{{ 'ABOUT.SUBTITLE_HIGHLIGHT_2' | translate }}</span>
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-number">2+</span>
+              <span class="stat-label">{{ 'ABOUT.STAT_XP' | translate }}</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">+10</span>
+              <span class="stat-label">{{ 'ABOUT.STAT_PROJ' | translate }}</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">24/7</span>
+              <span class="stat-label">{{ 'ABOUT.STAT_CURIOSITY' | translate }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual animate-reveal-delayed">
+          <div class="profile-frame">
+            <div class="frame-border"></div>
+            <div class="image-wrapper">
+              <img src="/images/avatar.jpg" alt="Developer Portfolio Avatar" class="profile-image">
+              <div class="image-overlay"></div>
+            </div>
+            <!-- Decorative Elements -->
+            <div class="floating-badge badge-top">
+              <span class="badge-icon">💻</span>
+            </div>
+            <div class="floating-badge badge-bottom">
+              <span class="badge-icon">🚀</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Section: Two-Column Grid -->
+    <main class="about-main">
+      <div class="about-grid">
+        <!-- Story Column (Left) -->
+        <article class="story-column animate-section">
+          <div class="content-card story-card glass">
+            <div class="card-header">
+              <span class="icon">📖</span>
+              <h3>{{ 'ABOUT.STORY_TITLE' | translate }}</h3>
+            </div>
+
+            <div class="story-content">
+              <p class="lead-text">{{ 'ABOUT.STORY_P1' | translate }}</p>
+
+              <div class="extended-text">
+                <p>{{ 'ABOUT.STORY_P2' | translate }}</p>
+                <p>{{ 'ABOUT.STORY_P3' | translate }}</p>
+                <p class="last">{{ 'ABOUT.STORY_P4' | translate }}</p>
+              </div>
+
+
+            </div>
+          </div>
+        </article>
+
+        <!-- Sidebar (Right) -->
+        <aside class="sidebar-column">
+          <!-- Quick Info Card -->
+          <div class="content-card info-card glass animate-section-2">
+            <div class="card-header">
+              <span class="icon">🔍</span>
+              <h3>{{ 'ABOUT.OVERVIEW_TITLE' | translate }}</h3>
+            </div>
+            <ul class="info-list">
+
+              <li>
+                <span class="label">{{ 'ABOUT.LBL_DEGREE' | translate }}</span>
+                <span class="value">{{ 'ABOUT.VAL_DEGREE' | translate }}</span>
+              </li>
+              <li>
+                <span class="label">{{ 'ABOUT.LBL_STATUS' | translate }}</span>
+                <div class="value-tag">{{ 'ABOUT.VAL_STATUS' | translate }}</div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Skills Highlights Card -->
+          <div class="content-card focus-card glass animate-section-3">
+            <div class="card-header">
+              <span class="icon">🎯</span>
+              <h3>{{ 'ABOUT.FOCUS_TITLE' | translate }}</h3>
+            </div>
+            <div class="focus-tags">
+              <span class="focus-tag" *ngFor="let item of highlights">
+                {{ item }}
+              </span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Dynamic Interactive Timeline -->
+    <section class="timeline-section animate-reveal">
+      <div class="section-title">
+        <span class="icon">📈</span>
+        <h2>{{ 'ABOUT.ROADMAP_TITLE' | translate }}</h2>
+      </div>
+
+      <div class="timeline-container">
+        <!-- Vertical Line -->
+        <div class="timeline-line"></div>
+
+        <div class="timeline-items">
+          <div *ngFor="let exp of experiences; let i = index" class="timeline-item animate-section"
+            [style.--delay]="(i * 150) + 'ms'">
+
+            <div class="timeline-dot-wrapper">
+              <div class="timeline-dot glass">
+                <span class="dot-icon">{{ exp.icon }}</span>
+              </div>
+            </div>
+
+            <div class="timeline-content glass">
+              <div class="item-header">
+                <div class="title-wrap">
+                  <span class="type-badge">{{ exp.type }}</span>
+                  <h3 class="item-title">{{ exp.title | translate }}</h3>
+                  <span class="item-company">@ {{ exp.company }}</span>
+                </div>
+                <div class="item-period">{{ exp.period }}</div>
+              </div>
+
+              <p class="item-desc">{{ exp.description | translate }}</p>
+
+              <div class="item-footer">
+                <div class="exp-skills">
+                  <span *ngFor="let skill of exp.skills" class="skill-pill">
+                    {{ skill }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive CTA Section -->
+    <footer class="about-footer">
+      <div class="cta-banner glass shadow-md">
+        <div class="cta-content">
+          <h2>{{ 'ABOUT.CTA_TITLE_1' | translate }}<span class="gradient-text">{{ 'ABOUT.CTA_TITLE_ACCENT' | translate }}</span></h2>
+          <p>{{ 'ABOUT.CTA_DESC' | translate }}</p>
+        </div>
+        <div class="cta-buttons">
+          <a routerLink="/contact" class="btn-primary">{{ 'ABOUT.CTA_BTN_1' | translate }}</a>
+          <a routerLink="/projects" class="btn-outline">{{ 'ABOUT.CTA_BTN_2' | translate }}</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</section>
